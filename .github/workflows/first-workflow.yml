@@ -1,24 +1,25 @@
-name: Github action
+name: Job Concurrency Demo
 
 on:
   workflow_dispatch:
 
-
-concurrency: 
-  group: my-group
-  cancel-in-progress: true
-
 jobs:
-  concurrency-test:
-    runs-on: ubuntu-22.04
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Testing Started"
+      - run: sleep 30
+      - run: echo "Testing Completed"
+
+  deployment:
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: deployment
+      cancel-in-progress: false
 
     steps:
-      - name: start
-        run: echo "workflow started"
-
-      - name: wait
-        run: sleep 30
-
-      - name: finish
-        run: echo "workflow completed"
+      - run: echo "Deployment Started"
+      - run: sleep 30
+      - run: echo "Deployment Completed"
 
