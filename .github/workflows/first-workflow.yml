@@ -1,24 +1,24 @@
 name: Github action
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+
+
+concurrency: 
+  group: my-group
+  cancel-in-progress: false
 
 jobs:
-  secret-test:
-    runs-on: ubuntu-latest
+  concurrency-test:
+    runs-on: ubuntu-22.04
 
     steps:
-      - name: test secret
-        env:
-          My_Sec: ${{ secrets.SECRET }}
+      - name: start
+        run: echo "workflow started"
 
-        run: |
-          if [ -n "$My_Sec" ]; then
-            echo "Secret is available!"
-          else
-            echo "Secret is missing!"
-            exit 1
-          fi
-   
+      - name: wait
+        run: sleep 30
+
+      - name: finish
+        run: echo "workflow completed"
+
