@@ -12,3 +12,12 @@ jobs:
     steps:
       - name: print message
         run: echo "hi i am ashis"
+
+      - name: check cersion
+        run: node --version
+
+      - name: print date
+        run: date
+
+      - name: all job status
+        run: echo "all job successfully passed"
