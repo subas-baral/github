@@ -6,26 +6,19 @@ on:
       - main
 
 jobs:
-  development:
+  secret-test:
     runs-on: ubuntu-latest
-    environment: development
 
     steps:
-      - name: Development Message
-        run: echo "running on development environment"
+      - name: test secret
+        env:
+          My_Sec: ${{ secrets.SECRET }}
 
-  staging:
-    runs-on: windows-latest
-    environment: staging
-
-    steps:
-      - name: Staging Message
-        run: echo "running on staging environment"
-
-  production:
-    runs-on: ubuntu-latest
-    environment: production
-
-    steps:
-      - name: Production Message
-        run: echo "production approved successfully"
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is available!"
+          else
+            echo "Secret is missing!"
+            exit 1
+          fi
+   
