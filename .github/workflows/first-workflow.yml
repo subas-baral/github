@@ -15,7 +15,7 @@ jobs:
           My_Sec: ${{ secrets.SECRET }}
 
         run: |
-          if [ -n "$MY_SECRET" ]; then
+          if [ -n "$My_Sec" ]; then
             echo "Secret is available!"
           else
             echo "Secret is missing!"
