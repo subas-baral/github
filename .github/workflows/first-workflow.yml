@@ -6,18 +6,26 @@ on:
       - main
 
 jobs:
-  first-job:
+  development:
     runs-on: ubuntu-latest
+    environment: development
 
     steps:
-      - name: print message
-        run: echo "hi i am ashis"
+      - name: Development Message
+        run: echo "running on development environment"
 
-      - name: check cersion
-        run: node --version
+  staging:
+    runs-on: windows-latest
+    environment: staging
 
-      - name: print date
-        run: date
+    steps:
+      - name: Staging Message
+        run: echo "running on staging environment"
 
-      - name: all job status
-        run: echo "all job successfully passed"
+  production:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Production Message
+        run: echo "running on production environment"
