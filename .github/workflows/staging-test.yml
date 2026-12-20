@@ -1,0 +1,27 @@
+name: Staging Environment Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: staging
+      deployment: false
+
+    steps:
+      - name: Test Environment Secret
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          if [ -n "$API_KEY" ]; then
+            echo "Environment secret is accessible!"
+          else
+            echo "Environment secret is missing!"
+            exit 1
+          fi
+
+      - name: Run Test
+        run: echo "Testing without deployment..."
