@@ -1,25 +1,21 @@
-name: Job Concurrency Demo
+name: FIFO Demo
 
 on:
   workflow_dispatch:
 
+concurrency:
+  group: deployment-demo
+  cancel-in-progress: false
+
 jobs:
-  testing:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Testing Started"
-      - run: sleep 30
-      - run: echo "Testing Completed"
+      - name: Show run information
+        run: |
+          echo "Run number: ${{ github.run_number }}"
+          echo "Started at: $(date)"
+          sleep 30
+          echo "Deployment completed!"
 
-  deployment:
-    runs-on: ubuntu-latest
-
-    concurrency:
-      group: deployment
-      cancel-in-progress: true
-
-    steps:
-      - run: echo "Deployment Started"
-      - run: sleep 30
-      - run: echo "Deployment Completed"
 
