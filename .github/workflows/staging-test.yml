@@ -9,7 +9,7 @@ jobs:
 
     environment:
       name: staging
-      deployment: true
+      deployment: false
 
     steps:
       - name: Test Environment Secret
