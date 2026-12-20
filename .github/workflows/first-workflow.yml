@@ -13,6 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Show run information
-        run:bj
+        run:  echo "hi"
 
 
