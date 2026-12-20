@@ -6,6 +6,7 @@ on:
 concurrency:
   group: deployment-demo
   cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy:
