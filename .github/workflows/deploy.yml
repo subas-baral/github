@@ -1,0 +1,27 @@
+name: Enivironment Deploy
+
+on:
+  workflow_dispatch: 
+
+jobs:
+  development:
+    runs-on: macos-latest
+    environment: development
+
+    steps:
+      - name: Development Deployment
+        run: echo "development deploy succesful"
+
+  production:
+    runs-on: macos-latest
+    environment: production
+    needs: development
+
+    steps:
+      - name: Production Deployment
+        run: |
+          echo"Production Environment"
+          echo"App name: ${{ vars.APP_NAME }}
+          echo "API-KEY: ${{ secrets.DEMO_API_KEY }}
+          echo "Production Deployment Succesful"
+        
