@@ -13,7 +13,7 @@ jobs:
         run: echo "development deploy succesful"
 
   production:
-    runs-on: macos-latest
+    runs-on: windows-latest
     environment: production
     needs: development
 
