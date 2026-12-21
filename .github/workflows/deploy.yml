@@ -5,7 +5,7 @@ on:
 
 jobs:
   development:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     environment: development
 
     steps:
