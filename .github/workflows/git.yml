@@ -1,13 +1,12 @@
-name: Git Action
+name: if condition
 
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 
 jobs:
-  test:
+  build:
+    if: github.repository == 'octo-org/octo-repo-prod'
     runs-on: ubuntu-latest
-
     steps:
-      - name: print welcome
-        run: echo "hi ashis"
+      - name: Hello
+        run: echo "Hello World"
 
