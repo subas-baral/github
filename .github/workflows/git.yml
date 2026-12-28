@@ -4,7 +4,7 @@ on: workflow_dispatch
 
 jobs:
   build:
-    if: github.repository == 'subas-baral/githu'
+    if: github.repository == 'subas-baral/github'
     runs-on: ubuntu-latest
     steps:
       - name: Hello
