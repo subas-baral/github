@@ -10,3 +10,6 @@ jobs:
       - name: Hello
         run: echo "Hello World"
 
+      - name: Fail
+        run: exit 1
+
